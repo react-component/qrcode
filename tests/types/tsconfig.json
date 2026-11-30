@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "paths": {
+      "@rc-component/qrcode": ["../../lib/interface.d.ts"]
+    },
+    "strict": true
+  },
+  "files": ["qr-props.ts"]
+}

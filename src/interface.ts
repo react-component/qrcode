@@ -94,7 +94,7 @@ export type QRProps = {
   /**
    * The style to apply to the QR Code.
    */
-  style?: React.CSSProperties;
+  style?: React.CSSProperties | undefined;
   /**
    * Whether or not a margin of 4 modules should be rendered as a part of the
    * QR Code.
@@ -116,7 +116,7 @@ export type QRProps = {
   /**
    * The title to assign to the QR Code. Used for accessibility reasons.
    */
-  title?: string;
+  title?: string | undefined;
   /**
    * The minimum version used when encoding the QR Code. Valid values are 1-40
    * with higher values resulting in more complex QR Codes. The optimal

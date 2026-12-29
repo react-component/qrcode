@@ -34,10 +34,16 @@ const QRCodeCanvas = React.forwardRef<HTMLCanvasElement, QRPropsCanvas>(
     const _image = React.useRef<HTMLImageElement>(null);
 
     const setCanvasRef = React.useCallback(
-      (node: HTMLCanvasElement) => {
+      (node: HTMLCanvasElement | null) => {
         _canvas.current = node;
         if (typeof ref === 'function') {
-          ref(node);
+          const cleanup: unknown = ref(node);
+          if (typeof cleanup === 'function') {
+            return () => {
+              _canvas.current = null;
+              cleanup();
+            };
+          }
         } else if (ref) {
           ref.current = node;
         }
